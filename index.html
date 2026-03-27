@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌈 구구단 왕국! 🌈</title>
+  <meta name="description" content="초등학생을 위한 신나는 구구단 게임! 구구단을 재미있게 배워보세요!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Floating emojis background -->
+  <div class="emoji-bg" id="emojiBg"></div>
+
+  <!-- SCREEN 1: Home / Title -->
+  <div id="screenHome" class="screen active">
+    <div class="home-container">
+      <div class="title-badge">🏆 구구단 왕국 🏆</div>
+      <div class="title-subtitle">✨ 수학 천재가 되자! ✨</div>
+      <div class="mascot" id="mascot">🦁</div>
+      <div class="mascot-speech">안녕! 나랑 같이<br/>구구단 공부하자~!</div>
+
+      <div class="mode-buttons">
+        <button class="mode-btn btn-learn" id="btnLearn" onclick="goLearn()">
+          📖 외우기 모드
+          <span class="btn-sub">구구단 표를 보면서 외워요</span>
+        </button>
+        <button class="mode-btn btn-quiz" id="btnQuiz" onclick="goQuiz()">
+          ⚡ 퀴즈 모드
+          <span class="btn-sub">얼마나 빠른지 도전해봐요</span>
+        </button>
+        <button class="mode-btn btn-speed" id="btnSpeed" onclick="goSpeed()">
+          🚀 스피드 모드
+          <span class="btn-sub">60초 안에 최대한 맞춰요</span>
+        </button>
+      </div>
+
+      <div class="high-score-bar">
+        🏅 최고 점수: <span id="homeHighScore">0</span>점
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Learn Mode -->
+  <div id="screenLearn" class="screen">
+    <div class="screen-header" style="background: linear-gradient(135deg, #ff9800, #e91e63);">
+      <button class="back-btn" onclick="goHome()">← 뒤로</button>
+      <h1>📖 구구단 외우기</h1>
+      <div></div>
+    </div>
+
+    <div class="dan-selector">
+      <div class="dan-label">몇 단을 볼까요?</div>
+      <div class="dan-grid" id="danGrid"></div>
+    </div>
+
+    <div class="table-area" id="tableArea"></div>
+  </div>
+
+  <!-- SCREEN 3: Quiz Mode -->
+  <div id="screenQuiz" class="screen">
+    <div class="screen-header" style="background: linear-gradient(135deg, #4caf50, #009688);">
+      <button class="back-btn" onclick="goHome()">← 뒤로</button>
+      <h1>⚡ 퀴즈 모드</h1>
+      <div class="quiz-score-display">🌟 <span id="quizScore">0</span>점</div>
+    </div>
+
+    <div class="quiz-container">
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="quizProgressFill"></div>
+      </div>
+      <div class="quiz-counter" id="quizCounter">1 / 10</div>
+
+      <div class="quiz-question-card" id="quizCard">
+        <div class="quiz-question" id="quizQuestion">? × ? = ?</div>
+        <div class="quiz-choices" id="quizChoices"></div>
+      </div>
+
+      <div class="quiz-feedback" id="quizFeedback"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: Speed Mode -->
+  <div id="screenSpeed" class="screen">
+    <div class="screen-header" style="background: linear-gradient(135deg, #9c27b0, #3f51b5);">
+      <button class="back-btn" onclick="goHome()">← 뒤로</button>
+      <h1>🚀 스피드 모드</h1>
+      <div class="timer-display">⏱ <span id="speedTimer">60</span>초</div>
+    </div>
+
+    <div class="speed-container">
+      <div class="speed-score-row">
+        <div class="speed-stat">✅ 맞은 수: <span id="speedCorrect">0</span></div>
+        <div class="speed-stat">❌ 틀린 수: <span id="speedWrong">0</span></div>
+        <div class="speed-stat">🌟 점수: <span id="speedScore">0</span></div>
+      </div>
+
+      <div class="speed-question-wrap" id="speedQuestionWrap">
+        <div class="speed-start-msg" id="speedStartMsg">
+          <div class="speed-start-icon">🚀</div>
+          <div>준비하세요!</div>
+          <button class="start-btn" id="startSpeedBtn" onclick="startSpeed()">시작!</button>
+        </div>
+        <div class="speed-game hidden" id="speedGame">
+          <div class="speed-question" id="speedQuestion"></div>
+          <input type="number" id="speedInput" class="speed-input" placeholder="답을 입력해요!"
+            min="0" max="999" inputmode="numeric" autocomplete="off" />
+          <button class="submit-btn" id="speedSubmit" onclick="submitSpeed()">확인! ✓</button>
+          <div class="speed-feedback" id="speedFeedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5: Result -->
+  <div id="screenResult" class="screen">
+    <div class="result-container">
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <div class="result-title" id="resultTitle">대단해요!</div>
+      <div class="result-score" id="resultScore">100점</div>
+      <div class="result-msg" id="resultMsg">멋진 실력이에요!</div>
+
+      <div class="result-stars" id="resultStars"></div>
+
+      <div class="result-buttons">
+        <button class="result-btn btn-retry" onclick="retryGame()">🔄 다시 하기</button>
+        <button class="result-btn btn-home" onclick="goHome()">🏠 홈으로</button>
+      </div>
+    </div>
+    <canvas id="confettiCanvas"></canvas>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
